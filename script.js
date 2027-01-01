@@ -387,9 +387,9 @@ if (experience) {
         if (mtbFront) mtbFront.style.transform = `translate3d(${(shift * 0.85).toFixed(2)}%, ${(18 * (1 - p)).toFixed(1)}%, 0)`;
       }
 
-      // 5) Now, the bites: horizontal card scroll
+      // 5) Now, the bites: GPU-accelerated horizontal card scroll
       if (track) {
-        track.style.transform = `translateX(${-prog(food) * xpMax}px)`;
+        track.style.transform = `translate3d(${(-prog(food) * xpMax).toFixed(2)}px, 0, 0)`;
       }
 
       // 6) Bring the whole gang: arch photo scale-in
@@ -443,6 +443,16 @@ updateScrollScribbles(true);
     });
   });
 })();
+
+// Pre-decode below-the-fold experience photos right after load so scrolling has zero pop-in
+window.addEventListener('load', () => {
+  const imgs = document.querySelectorAll('.xp .cupbox img, .xp .track img, .xp .table img');
+  imgs.forEach((img) => {
+    if (typeof img.decode === 'function') {
+      img.decode().catch(() => {});
+    }
+  });
+});
 
 // Reveal story rows smoothly when scrolled into view
 const revealRows = document.querySelectorAll('.reveal-row');

@@ -1074,6 +1074,8 @@ h1 text {
   position: absolute;
   inset: 0;
   transition: opacity .6s, transform 1.2s;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .xp .cupbox img:not(.on) {
@@ -1325,6 +1327,8 @@ h1 text {
   width: max-content;
   padding: 0 6vw;
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .xp .track figure {
@@ -1948,6 +1952,33 @@ h1 text {
 @media (max-width: 760px) {
   .xp .menu-cards {
     grid-template-columns: 1fr;
+  }
+  .xp .food .pin {
+    gap: 20px;
+  }
+  .xp .track {
+    gap: 18px;
+    padding: 0 5vw;
+  }
+  .xp .track figure {
+    width: 86vw;
+  }
+  .xp .track div {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+  }
+  .xp .track figcaption {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .xp .table {
+    padding: 64px 18px;
+  }
+  .xp .table div {
+    margin: 24px auto 28px;
+    aspect-ratio: 16 / 11;
+    border-radius: 220px 220px 18px 18px;
   }
   .story-row {
     grid-template-columns: 1fr;
